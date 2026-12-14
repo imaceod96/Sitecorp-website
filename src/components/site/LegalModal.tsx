@@ -96,10 +96,10 @@ export const DEFAULT_LEGAL_STATE: LegalStoreState = {
   metadata: {
     entityName: "SiteCorp — Plataforma de Gestión de Capital Humano",
     nitReeup: "Registro Nacional de Constructores y Productores de Software (RNCPS)",
-    address: "La Habana, República de Cuba",
-    contactEmail: "imaceod96+sitecorp@gmail.com",
+    address: "San José de las Lajas, Mayabeque, República de Cuba",
+    contactEmail: "sitecorprh+ventas@protonmail.com",
     dpoRole: "Dirección de Seguridad Informática y Protección de Datos",
-    lastUpdated: "Noviembre 2026",
+    lastUpdated: "Diciembre 2026",
   },
   documents: {
     "aviso-legal": {
@@ -127,14 +127,14 @@ export const DEFAULT_LEGAL_STATE: LegalStoreState = {
           title: "2. Adecuación al Marco Jurídico-Laboral Cubano",
           legalRef: "Ley No. 116/2013 «Código de Trabajo» y Decreto No. 326/2014",
           content:
-            "Los módulos operativos de SiteCorp han sido concebidos para facilitar el cumplimiento estricto de la legislación laboral vigente dictada por el Ministerio de Trabajo y Seguridad Social (MTSS):\n• Gestión de Plantillas de Cargos aprobadas, plazas ocupadas, vacantes y congeladas según las facultades otorgadas por el Decreto-Ley No. 34 del Sistema Empresarial Estatal Cubano.\n• Formalización y control de Contratos de Trabajo (por tiempo indeterminado, determinado, para la ejecución de un trabajo u obra y períodos de prueba conforme a los artículos 24 al 35 de la Ley No. 116/2013).\n• Aplicación de la Escala Salarial vigente en Pesos Cubanos (CUP) estructurada en los 24 Grupos de Complejidad y categorías ocupacionales (Operarios, Técnicos, Administrativos, Servicios y Cuadros).\n• Emisión y conservación del Submayor de Vacaciones Anuales Pagadas (acumulación del 9,09% sobre tiempo y salario) y del Registro de Tiempo de Trabajo y Salario Devengado (Anexo No. 14B).\n• Registro administrativo de Licencias y Certificados Médicos vinculados al Modelo oficial SC-4-04 conforme a la Ley No. 105 de Seguridad Social.",
+            "Los módulos operativos de Sitecorp han sido concebidos para facilitar el cumplimiento estricto de la legislación laboral vigente dictada por el Ministerio de Trabajo y Seguridad Social (MTSS):\n• Gestión de Plantillas de Cargos aprobadas, plazas ocupadas, vacantes y congeladas según las facultades otorgadas por el Decreto-Ley No. 34 del Sistema Empresarial Estatal Cubano.\n• Formalización y control de Contratos de Trabajo (por tiempo indeterminado, determinado, para la ejecución de un trabajo u obra y períodos de prueba conforme a los artículos 24 al 35 de la Ley No. 116/2013).\n• Aplicación de la Escala Salarial vigente en Pesos Cubanos (CUP) y categorías ocupacionales (Operarios, Técnicos, Administrativos, Servicios y Cuadros).\n• Emisión y conservación del Submayor de Vacaciones Anuales Pagadas (acumulación del 9,09% sobre tiempo y salario) y del Registro de Tiempo de Trabajo y Salario Devengado (Anexo No. 14B).\n• Registro administrativo de Licencias y Certificados Médicos vinculados al Modelo oficial SC-4-04 conforme a la Ley No. 105 de Seguridad Social.",
         },
         {
           id: "al-3",
           title: "3. Delimitación de Responsabilidades entre SiteCorp y la Entidad Empleadora",
           legalRef: "Código Civil de la República de Cuba (Ley No. 59) y Ley No. 116/2013",
           content:
-            "Cada Grupo Empresarial, Empresa o Unidad Empresarial de Base (UEB) que implementa SiteCorp ostenta la condición jurídica de Entidad Empleadora y es la única responsable de:\n• La veracidad, exactitud legal y respaldo documental primario de los datos registrados en los Expedientes Laborales de sus trabajadores.\n• La correcta asignación de roles y permisos (matriz RBAC de 47 permisos) a los especialistas de Capital Humano, cuadros y directivos autorizados.\n• Las resoluciones de nombramiento, altas, bajas, movimientos de nómina y decisiones administrativas adoptadas dentro del sistema.",
+            "Cada Grupo Empresarial, Empresa o Unidad Empresarial de Base (UEB) que implementa SiteCorp ostenta la condición jurídica de Entidad Empleadora y es la única responsable de:\n• La veracidad, exactitud legal y respaldo documental primario de los datos registrados en los Expedientes Laborales de sus trabajadores.\n• La correcta asignación de roles y permisos (hasta 47 permisos configurables) a los especialistas de Capital Humano, cuadros y directivos autorizados.\n• Las resoluciones de nombramiento, altas, bajas, movimientos de nómina y decisiones administrativas adoptadas dentro del sistema.",
         },
         {
           id: "al-4",
@@ -170,7 +170,7 @@ export const DEFAULT_LEGAL_STATE: LegalStoreState = {
           title: "2. Categorías de Datos Personales y Laborales Tratados",
           legalRef: "Ley No. 149/2022 (Datos Personales y Sensibles) y Decreto No. 326/2014",
           content:
-            "En función de si el usuario interactúa con la página web informativa o si sus datos son gestionados dentro del sistema institucional por su Entidad Empleadora, se tratan las siguientes categorías:\n• Datos de Contacto en el Portal Web: Nombre, apellidos, correo corporativo, entidad de procedencia y teléfono suministrados voluntariamente al solicitar una demostración técnica.\n• Datos Identificativos del Trabajador: Nombre completo, Número de Identidad Permanente / Carné de Identidad (CI de 11 dígitos), edad, sexo, dirección particular, municipio, provincia y datos de localización.\n• Datos Académicos y Profesionales: Nivel de escolaridad, especialidad graduada, capacitaciones, categoría ocupacional, cargo en plantilla y evaluaciones de idoneidad.\n• Datos Económicos y de Nómina: Grupo de escala salarial (I al XXIV), tarifa salarial en CUP, pagos adicionales, retenciones legales, tiempo real trabajado (Anexo 14B) y liquidación de vacaciones acumuladas (9,09%).\n• Datos Sensibles de Salud Laboral: Registros administrativos de certificados médicos (fechas de salida, reincorporación, días subsidiados y referencia al Modelo SC-4-04), licencias de maternidad y controles de Seguridad y Salud en el Trabajo (SST), los cuales reciben protección reforzada de acceso restringido.",
+            "En función de si el usuario interactúa con la página web informativa o si sus datos son gestionados dentro del sistema institucional por su Entidad Empleadora, se tratan las siguientes categorías:\n• Datos de Contacto en el Portal Web: Nombre, apellidos, correo corporativo, entidad de procedencia y teléfono suministrados voluntariamente al solicitar una demostración técnica.\n• Datos Identificativos del Trabajador: Nombre completo, Número de Identidad Permanente / Carné de Identidad (CI de 11 dígitos), edad, sexo, dirección particular, municipio, provincia y datos de localización.\n• Datos Académicos y Profesionales: Nivel de escolaridad, especialidad graduada, capacitaciones, categoría ocupacional, cargo en plantilla y evaluaciones de idoneidad.\n• Datos Económicos y de Nómina: Grupo de escala salarial, tarifa salarial en CUP, pagos adicionales, retenciones legales, tiempo real trabajado (Anexo 14B) y liquidación de vacaciones acumuladas (9,09%).\n• Datos Sensibles de Salud Laboral: Registros administrativos de certificados médicos (fechas de salida, reincorporación, días subsidiados y referencia al Modelo SC-4-04), licencias de maternidad y controles de Seguridad y Salud en el Trabajo (SST), los cuales reciben protección reforzada de acceso restringido.",
         },
         {
           id: "pr-3",
@@ -191,7 +191,7 @@ export const DEFAULT_LEGAL_STATE: LegalStoreState = {
           title: "5. Seguridad Informática, Trazabilidad y Plazos de Conservación",
           legalRef: "Resoluciones No. 126 y 128/2019 del MINCOM y Ley No. 116/2013",
           content:
-            "SiteCorp aplica controles técnicos alineados con el Reglamento de Seguridad para las Tecnologías de la Información del Ministerio de Comunicaciones (MINCOM):\n• Segregación jerárquica por entidad (Grupo Empresarial, Empresa y UEB) y control granular mediante 47 permisos por rol (RBAC).\n• Bitácora inmutable de auditoría que registra usuario, fecha, hora y operación sobre cada movimiento de plantilla o nómina.\n• Conservación Legal: Los datos de tiempo de servicio y salarios devengados (Anexo 14B) se conservan durante los plazos exigidos por la legislación laboral y de Seguridad Social cubana para respaldar futuras jubilaciones y certificaciones oficiales.",
+            "SiteCorp aplica controles técnicos alineados con el Reglamento de Seguridad para las Tecnologías de la Información del Ministerio de Comunicaciones (MINCOM):\n• Segregación jerárquica por entidad (Grupo Empresarial, Empresa y UEB) y control granular mediante hasta 47 permisos por rol.\n• Bitácora inmutable de auditoría que registra usuario, fecha, hora y operación sobre cada movimiento de plantilla o nómina.\n• Conservación Legal: Los datos de tiempo de servicio y salarios devengados (Anexo 14B) se conservan durante los plazos exigidos por la legislación laboral y de Seguridad Social cubana para respaldar futuras jubilaciones y certificaciones oficiales.",
         },
       ],
     },

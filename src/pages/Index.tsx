@@ -1,34 +1,25 @@
 import { useState } from "react";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { ValueProposition } from "@/components/site/ValueProposition";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { PlatformExplorer } from "@/components/site/PlatformExplorer";
 import { HowItWorks } from "@/components/site/HowItWorks";
-import { Features } from "@/components/site/Features";
 import { Solutions } from "@/components/site/Solutions";
 import { Security } from "@/components/site/Security";
+import { PricingImplantation } from "@/components/site/PricingImplantation";
 import { Faq } from "@/components/site/Faq";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
-import { DemoModal } from "@/components/site/DemoModal";
 import { LegalModal, type LegalTabId } from "@/components/site/LegalModal";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
 const Index = () => {
-  const [demoModalOpen, setDemoModalOpen] = useState(false);
-  const [selectedModule, setSelectedModule] = useState<string | undefined>(undefined);
-
+  const [activeModuleId, setActiveModuleId] = useState("resumen");
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [activeLegalTab, setActiveLegalTab] = useState<LegalTabId>("aviso-legal");
-  const [legalAdminMode, setLegalAdminMode] = useState(false);
 
-  const handleOpenDemo = (moduleName?: string) => {
-    setSelectedModule(moduleName);
-    setDemoModalOpen(true);
-  };
-
-  const handleOpenLegal = (tab: LegalTabId, adminMode = false) => {
+  const handleOpenLegal = (tab: LegalTabId) => {
     setActiveLegalTab(tab);
-    setLegalAdminMode(adminMode);
     setLegalModalOpen(true);
   };
 
@@ -41,59 +32,56 @@ const Index = () => {
         Saltar al contenido
       </a>
 
-      {/* Top sticky navigation */}
-      <Navbar onRequestDemo={() => handleOpenDemo()} />
+      {/* Navegación superior fija */}
+      <Navbar />
 
       <main id="contenido">
-        {/* 1. Hero principal con KPIs y preview interactivo */}
-        <Hero onRequestDemo={() => handleOpenDemo()} />
+        {/* Hero principal + Franja de datos */}
+        <Hero onSelectModule={setActiveModuleId} />
 
-        {/* 2. Propuesta de valor: Centralización, Control, Eficiencia */}
-        <ValueProposition />
+        {/* Comparativa Antes y Después */}
+        <BeforeAfter />
 
-        {/* 3. Explorador interactivo de la plataforma (Sección protagonista) */}
-        <PlatformExplorer onRequestDemo={(mod) => handleOpenDemo(mod)} />
+        {/* Explorador de los 11 módulos */}
+        <PlatformExplorer
+          activeModuleId={activeModuleId}
+          onSelectModule={setActiveModuleId}
+        />
 
-        {/* 4. Cómo funciona SiteCorp (recorrido de 3 pasos) */}
-        <HowItWorks onRequestDemo={() => handleOpenDemo("Consultoría Inicial")} />
+        {/* Cómo funciona (3 pasos) */}
+        <HowItWorks />
 
-        {/* 5. Funcionalidades destacadas en galería modular */}
-        <Features onRequestDemo={(mod) => handleOpenDemo(mod)} />
+        {/* Soluciones (4 tarjetas) */}
+        <Solutions />
 
-        {/* 6. Soluciones empresariales por modelo de gobierno */}
-        <Solutions onRequestDemo={() => handleOpenDemo("Soluciones Organizativas")} />
-
-        {/* 7. Seguridad, permisos jerárquicos y trazabilidad */}
+        {/* Seguridad y permisos */}
         <Security />
 
-        {/* 8. Preguntas frecuentes accesibles */}
-        <Faq onRequestDemo={() => handleOpenDemo("Dudas y Evaluación")} />
+        {/* Precios e implantación */}
+        <PricingImplantation />
 
-        {/* 9. CTA final con formulario de contacto y demostración */}
+        {/* Preguntas frecuentes */}
+        <Faq />
+
+        {/* Contacto y solicitud de demostración */}
         <FinalCta onOpenPrivacy={() => handleOpenLegal("privacidad")} />
       </main>
 
-      {/* Footer corporativo */}
+      {/* Pie de página */}
       <Footer
-        onRequestDemo={() => handleOpenDemo()}
-        onOpenLegal={(tab, admin) => handleOpenLegal(tab, admin)}
+        onSelectModule={setActiveModuleId}
+        onOpenLegal={(tab) => handleOpenLegal(tab)}
       />
 
-      {/* Modal interactivo de solicitud de demo */}
-      <DemoModal
-        open={demoModalOpen}
-        onOpenChange={setDemoModalOpen}
-        defaultModule={selectedModule}
-        onOpenPrivacy={() => handleOpenLegal("privacidad")}
-      />
-
-      {/* Centro Legal con 3 pestañas y Editor de Administrador */}
+      {/* Centro Legal */}
       <LegalModal
         open={legalModalOpen}
         onOpenChange={setLegalModalOpen}
         initialTab={activeLegalTab}
-        initialAdminMode={legalAdminMode}
       />
+
+      {/* Botón flotante de WhatsApp */}
+      <WhatsAppFloat />
     </div>
   );
 };

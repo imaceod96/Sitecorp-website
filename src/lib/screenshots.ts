@@ -1,143 +1,247 @@
 export interface ProductScreenshot {
   id: string;
   src: string;
-  title: string;
-  subtitle: string;
+  alt: string;
+  caption: string;
   url: string;
-  badge: string;
-  highlights: string[];
+  portrait?: boolean;
 }
 
 export const PRODUCT_SCREENSHOTS = {
-  resumen: {
-    id: "resumen",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.49.09_p._m._3b8dd9ea.png",
-    title: "Resumen Ejecutivo — Grupo Empresarial Horizonte",
-    subtitle: "Vista consolidada con alcance por entidad o incluyendo descendientes (Empresas y UEBs)",
-    url: "app.sitecorp.cu/resumen",
-    badge: "Panel General & KPIs",
-    highlights: [
-      "Selector de alcance: 'Esta entidad' vs 'Entidad + descendientes'",
-      "Métricas en tiempo real: Plantilla Autorizada, Trabajadores Activos, Vacantes y % Ocupación",
-      "Desglose inmediato por área organizativa y categoría ocupacional (Cuadro, Técnico, etc.)",
-    ],
+  // Hero y Resumen
+  heroResumen: {
+    id: "heroResumen",
+    src: "/capturas/00_hero_resumen_ejecutivo.jpg",
+    alt: "Resumen ejecutivo de Sitecorp con plantilla autorizada, trabajadores activos, vacantes y porcentaje de ocupación",
+    caption: "Resumen ejecutivo de la entidad",
+    url: "app.sitecorp.cu/home",
   },
-  entidades: {
-    id: "entidades",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.49.38_p._m._b9b843c1.png",
-    title: "Selector Jerárquico Multi-Entidad (Grupo, Empresas y UEBs)",
-    subtitle: "Navegación instantánea entre las 13 entidades disponibles con aislamiento de espacio de trabajo",
-    url: "app.sitecorp.cu/organizacion/entidades",
-    badge: "Arquitectura Multi-Entidad",
-    highlights: [
-      "Árbol jerárquico visual: Grupo Empresarial → Empresas Filiales → Unidades Empresariales de Base (UEB)",
-      "Buscador rápido de entidades con etiquetas diferenciadas por tipo de unidad",
-      "Alternancia de espacio de trabajo en un clic respetando los permisos del usuario",
-    ],
+  resumenAlertas: {
+    id: "resumenAlertas",
+    src: "/capturas/01_resumen_b_alertas_contratos.jpg",
+    alt: "Avisos de contratos por tiempo determinado vencidos con nombre, cargo y días de atraso",
+    caption: "Avisos de contratos vencidos",
+    url: "app.sitecorp.cu/home",
   },
-  trabajadores: {
-    id: "trabajadores",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.50.12_p._m._b98532c5.png",
-    title: "Directorio de Trabajadores y Estado de Expedientes",
-    subtitle: "Control integral de las personas activas en la entidad con validación de ficha y vínculo a plantilla",
-    url: "app.sitecorp.cu/personas/trabajadores",
-    badge: "Personas & Expedientes",
-    highlights: [
-      "Identificación única por código de trabajador (ej. TRB-050BA5) y carné de identidad",
-      "Indicadores visuales de estado: 'Vinculado a plantilla' y 'Ficha completa'",
-      "Búsqueda instantánea y filtros multicriterio sobre el padrón activo",
-    ],
+  resumenReportes: {
+    id: "resumenReportes",
+    src: "/capturas/01_resumen_c_reportes.jpg",
+    alt: "Reportes de trabajadores por edad, sexo y nivel académico en todo el grupo empresarial",
+    caption: "Reportes de la plantilla por edad y sexo",
+    url: "app.sitecorp.cu/home",
   },
-  plantilla: {
-    id: "plantilla",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.50.54_p._m._3e975bae.png",
-    title: "Plantilla de Cargos y Estructura del Anexo 14B",
-    subtitle: "Estructura organizativa por Área → Cargo/Puesto con capacidad autorizada, ocupación, vacantes y salario",
-    url: "app.sitecorp.cu/plantilla/anexo-14b",
-    badge: "Control de Plazas & Anexo 14B",
-    highlights: [
-      "Exportación directa del modelo oficial Anexo 14B y migración guiada de trabajadores",
-      "Detalle por Dirección/Área con Categoría Ocupacional, Grupo Escala (I al XXIV) y Salario en CUP",
-      "Control exacto de plazas autorizadas, ocupadas y vacantes puesto por puesto",
-    ],
+
+  // Organización
+  organizacionSelectorActual: {
+    id: "organizacionSelectorActual",
+    src: "/capturas/02_organizacion_selector_actual.png",
+    alt: "Selector multi-entidad desplegado con el grupo empresarial, sus empresas y sus UEBs",
+    caption: "Selector de entidades",
+    url: "app.sitecorp.cu/home",
+    portrait: true,
   },
-  contratacion: {
-    id: "contratacion",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.51.09_p._m._6ecd160a.png",
-    title: "Contratación y Cobertura de Plazas Vacantes",
-    subtitle: "Incorporación de trabajadores directamente vinculada a las vacantes de la plantilla autorizada",
-    url: "app.sitecorp.cu/contratacion/vacantes",
-    badge: "Cobertura de Puestos",
-    highlights: [
-      "Monitoreo en vivo de puestos con vacantes, vacantes totales y puestos cubiertos",
-      "Estados claros ('CUBIERTO' / 'CON VACANTES') con acción directa 'Cubrir puesto'",
-      "Imposibilidad de sobrecupo: toda alta se asocia a una plaza autorizada disponible",
-    ],
+  organizacionArbol: {
+    id: "organizacionArbol",
+    src: "/capturas/02_organizacion_a_selector_multientidad.jpg",
+    alt: "Árbol jerárquico de entidades disponibles entre grupo, empresas y UEBs",
+    caption: "Árbol de entidades disponibles",
+    url: "app.sitecorp.cu/home",
+    portrait: true,
   },
-  vacaciones: {
-    id: "vacaciones",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.51.41_p._m._af65ffdb.png",
-    title: "Gestión de Saldos, Devengos y Períodos de Vacaciones",
-    subtitle: "Control automatizado de días disponibles, próximo devengo mensual (+1.92) y alertas de límite de 24 días",
-    url: "app.sitecorp.cu/gestion-laboral/vacaciones",
-    badge: "Vacaciones & Devengos",
-    highlights: [
-      "Cálculo automático de saldo disponible, próximo devengo (+1.92 d) y saldo proyectado",
-      "Indicadores preventivos de trabajadores próximos al límite o en límite de 24 días",
-      "Historial detallado y registro ágil de períodos de disfrute por trabajador",
-    ],
+
+  // Personas
+  personasDirectorio: {
+    id: "personasDirectorio",
+    src: "/capturas/03_personas_a_directorio_trabajadores.jpg",
+    alt: "Directorio de trabajadores con buscador por nombre, carné de identidad o código",
+    caption: "Directorio de trabajadores",
+    url: "app.sitecorp.cu/workers",
   },
-  licencias: {
-    id: "licencias",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.52.03_p._m._604ffb16.png",
-    title: "Licencias, Subsidios y Certificados Médicos (Modelo SC-4-04)",
-    subtitle: "Registro documental de certificados médicos con respaldo PDF y generación automática del modelo SC-4-04",
-    url: "app.sitecorp.cu/gestion-laboral/licencias-certificados",
-    badge: "Certificados Médicos & SC-4-04",
-    highlights: [
-      "Estadísticas por año: total de certificados, promedio de días y trabajadores con certificado",
-      "Vínculo directo al documento digitalizado en PDF de cada certificado médico",
-      "Generación en un clic del Modelo oficial SC-4-04 para notificación y prenómina",
-    ],
+  personasDatosPersonales: {
+    id: "personasDatosPersonales",
+    src: "/capturas/03_personas_b_ficha_datos_personales.jpg",
+    alt: "Ficha del trabajador mostrando datos personales e información profesional",
+    caption: "Ficha: datos personales",
+    url: "app.sitecorp.cu/workers",
   },
-  documentos: {
-    id: "documentos",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.51.55_p._m._7939ec7d.png",
-    title: "Plantillas Documentales Word (.doc / .docx) con Marcadores Dinámicos",
-    subtitle: "Automatización de Contratos, Anexos, Modelo SC-4-04, Resoluciones y Movimientos de Nómina",
-    url: "app.sitecorp.cu/ajustes/plantillas-documentales",
-    badge: "Automatización Documental",
-    highlights: [
-      "Catálogo oficial: Contratos Determinados/Indeterminados, Anexos, Modelo SC-4-04, Resoluciones y Nómina",
-      "Subida de archivos Word (.doc y .docx) manteniendo intacto el formato corporativo de la entidad",
-      "Inyección automática de datos reales mediante marcadores dinámicos (ej. {{{worker.full_name}}})",
-    ],
+  personasContrato: {
+    id: "personasContrato",
+    src: "/capturas/03_personas_c_ficha_contrato.jpg",
+    alt: "Pestaña de contratación en la ficha del trabajador con tipo de contrato, jornada, salario y pluriempleo",
+    caption: "Ficha: contrato, jornada y salario",
+    url: "app.sitecorp.cu/workers",
   },
-  escalaSalarial: {
-    id: "escalaSalarial",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.52.40_p._m._9fe1112d.png",
-    title: "Escala Salarial y Clasificador de Complejidad (24 Grupos)",
-    subtitle: "Configuración por régimen (Empresarial / Presupuestado) de los grupos I al XXIV con historial de cambios",
-    url: "app.sitecorp.cu/ajustes/escala-salarial",
-    badge: "Régimen & Escalas Salariales",
-    highlights: [
-      "Clasificador oficial de 24 grupos de complejidad (Grupo I al XXIV: 2 800,00 a 16 200,00 CUP)",
-      "Adaptación al régimen salarial de la entidad (EMPRESARIAL) con estado activo por grupo",
-      "Edición controlada de tarifas salariales ('Cambiar salario') y trazabilidad ('Ver historial')",
-    ],
+  personasDocumentos: {
+    id: "personasDocumentos",
+    src: "/capturas/03_personas_d_ficha_documentos.jpg",
+    alt: "Expediente documental digital en PDF dentro de la ficha del trabajador",
+    caption: "Ficha: expediente documental",
+    url: "app.sitecorp.cu/workers",
   },
-  rolesPermisos: {
-    id: "rolesPermisos",
-    src: "/assets/aistudio/Captura_de_pantalla_2026-11-02_a_las_12.53.19_p._m._42527c6f.png",
-    title: "Matriz Granular de Roles y 47 Permisos Internos por Entidad",
-    subtitle: "Catálogo controlado por base de datos para definir exactamente qué puede ver o gestionar cada rol",
-    url: "app.sitecorp.cu/ajustes/roles-permisos",
-    badge: "RBAC · 47 Permisos Internos",
-    highlights: [
-      "Creación de roles internos a medida con catálogo controlado de 47 permisos granulares",
-      "Segregación por dominios: Organización, Usuarios, Roles, Candidatos, Plantilla, Trabajadores y Contratación",
-      "Separación estricta entre permisos de lectura (.view), gestión (.manage), invitación e importación",
-    ],
+  personasCandidatos: {
+    id: "personasCandidatos",
+    src: "/capturas/03_personas_e_candidatos.jpg",
+    alt: "Listado de candidatos con nivel educacional, especialidad y datos de contacto",
+    caption: "Listado de candidatos",
+    url: "app.sitecorp.cu/hiring",
+  },
+
+  // Plantilla y Anexo 14B
+  plantillaAnexo14b: {
+    id: "plantillaAnexo14b",
+    src: "/capturas/04_plantilla_a_anexo14b.jpg",
+    alt: "Plantilla de personal ordenada por área y cargo con botón para exportar el Anexo 14B",
+    caption: "Plantilla por área con Exportar Anexo14B",
+    url: "app.sitecorp.cu/staffing",
+  },
+  plantillaPlazasVacantes: {
+    id: "plantillaPlazasVacantes",
+    src: "/capturas/04_plantilla_b_plazas_vacantes.jpg",
+    alt: "Detalle de plazas ocupadas y plazas vacantes por área, cargo y salario",
+    caption: "Plazas ocupadas y vacantes por cargo",
+    url: "app.sitecorp.cu/staffing",
+  },
+
+  // Contratación
+  contratacionVacantes: {
+    id: "contratacionVacantes",
+    src: "/capturas/05_contratacion_a_puestos_vacantes.jpg",
+    alt: "Listado de puestos cubiertos y puestos con vacantes con acción directa para cubrir el puesto",
+    caption: "Puestos cubiertos y con vacantes",
+    url: "app.sitecorp.cu/hiring",
+  },
+  contratacionCubrirPuesto: {
+    id: "contratacionCubrirPuesto",
+    src: "/capturas/05_contratacion_b_cubrir_puesto.jpg",
+    alt: "Formulario para cubrir un puesto vacante seleccionando persona, puesto, salario y funciones",
+    caption: "Formulario para cubrir un puesto",
+    url: "app.sitecorp.cu/hiring",
+  },
+
+  // Prenómina
+  prenominaDetalle: {
+    id: "prenominaDetalle",
+    src: "/capturas/06_prenomina_a_detalle_mes.jpg",
+    alt: "Prenómina mensual cerrada con días trabajados, horas calculadas, pago salarial y exportación a Excel",
+    caption: "Prenómina de octubre cerrada",
+    url: "app.sitecorp.cu/payroll-preparation",
+  },
+  prenominaPeriodos: {
+    id: "prenominaPeriodos",
+    src: "/capturas/06_prenomina_b_periodos.jpg",
+    alt: "Histórico de períodos de prenómina mensual ordinaria y de feriados",
+    caption: "Períodos de prenómina",
+    url: "app.sitecorp.cu/payroll-preparation",
+  },
+  prenominaEscalaSalarial: {
+    id: "prenominaEscalaSalarial",
+    src: "/capturas/06_prenomina_c_escala_salarial.jpg",
+    alt: "Escala salarial de la entidad con salarios vigentes en CUP e historial de cambios",
+    caption: "Escala salarial de la entidad",
+    url: "app.sitecorp.cu/settings",
+  },
+
+  // Vacaciones y licencias
+  vacacionesSaldos: {
+    id: "vacacionesSaldos",
+    src: "/capturas/07_vacaciones_a_saldos.jpg",
+    alt: "Panel de vacaciones con saldo disponible, próximo devengo, saldo proyectado y avisos de límite",
+    caption: "Saldos de vacaciones",
+    url: "app.sitecorp.cu/vacations",
+  },
+  vacacionesFicha: {
+    id: "vacacionesFicha",
+    src: "/capturas/07_vacaciones_b_ficha_trabajador.jpg",
+    alt: "Pestaña de vacaciones en la ficha del trabajador con períodos disfrutados, saldo e historial",
+    caption: "Vacaciones de un trabajador",
+    url: "app.sitecorp.cu/workers",
+  },
+  vacacionesLicencias: {
+    id: "vacacionesLicencias",
+    src: "/capturas/07_vacaciones_c_licencias_certificados.jpg",
+    alt: "Registro de licencias y certificados médicos con archivo PDF y generación del modelo SC-4-04",
+    caption: "Registro de certificados médicos",
+    url: "app.sitecorp.cu/medical-certificates",
+  },
+
+  // Capacitación
+  capacitacionCalendario: {
+    id: "capacitacionCalendario",
+    src: "/capturas/08_capacitacion_a_calendario.jpg",
+    alt: "Calendario anual de capacitaciones por meses con sesiones realizadas y participantes",
+    caption: "Calendario anual de capacitaciones",
+    url: "app.sitecorp.cu/training",
+  },
+  capacitacionCarpetas: {
+    id: "capacitacionCarpetas",
+    src: "/capturas/08_capacitacion_b_carpetas_temas.jpg",
+    alt: "Carpetas por área organizativa con temas de capacitación, documentos Word y PDF y sesiones programadas",
+    caption: "Carpetas por área con temas y sesiones",
+    url: "app.sitecorp.cu/training",
+  },
+
+  // SST
+  sstPanel: {
+    id: "sstPanel",
+    src: "/capturas/09_sst_a_panel.jpg",
+    alt: "Panel principal de Seguridad y Salud en el Trabajo con indicadores y calendario por cargo",
+    caption: "Panel de SST",
+    url: "app.sitecorp.cu/sst",
+  },
+  sstMatrizRiesgos: {
+    id: "sstMatrizRiesgos",
+    src: "/capturas/09_sst_b_matriz_riesgos.jpg",
+    alt: "Matriz de evaluación de riesgos laborales por probabilidad y severidad",
+    caption: "Matriz de riesgos",
+    url: "app.sitecorp.cu/sst",
+  },
+  sstEpp: {
+    id: "sstEpp",
+    src: "/capturas/09_sst_c_epp.jpg",
+    alt: "Catálogo de equipos de protección personal obligatorios por cargo e historial de entregas",
+    caption: "Equipos de protección por cargo",
+    url: "app.sitecorp.cu/sst",
+  },
+  sstAccidentesSalud: {
+    id: "sstAccidentesSalud",
+    src: "/capturas/09_sst_d_accidentes_salud_ocupacional.jpg",
+    alt: "Registro de accidentes e incidentes laborales y control administrativo de aptitud ocupacional",
+    caption: "Accidentes y control de aptitud",
+    url: "app.sitecorp.cu/sst",
+  },
+
+  // Altas y bajas
+  altasBajasRegistro: {
+    id: "altasBajasRegistro",
+    src: "/capturas/10_altas_bajas_registro.jpg",
+    alt: "Registro histórico de altas, bajas definitivas y reincorporaciones con exportación a Excel",
+    caption: "Registro de altas y bajas",
+    url: "app.sitecorp.cu/settings",
+  },
+
+  // Seguridad y roles
+  seguridadPermisosRol: {
+    id: "seguridadPermisosRol",
+    src: "/capturas/11_seguridad_a_permisos_rol.jpg",
+    alt: "Ventana de configuración con los 47 permisos asignables a cada rol dentro de una entidad",
+    caption: "Permisos del rol Administrador",
+    url: "app.sitecorp.cu/settings",
+  },
+
+  // Cómo funciona
+  comoFuncionaAjustes: {
+    id: "comoFuncionaAjustes",
+    src: "/capturas/12_como_funciona_a_ajustes.jpg",
+    alt: "Panel de ajustes iniciales de la entidad para plantilla, funciones, altas y bajas y salarios",
+    caption: "Ajustes de la entidad",
+    url: "app.sitecorp.cu/settings",
+  },
+  comoFuncionaCargaExcel: {
+    id: "comoFuncionaCargaExcel",
+    src: "/capturas/12_como_funciona_b_carga_inicial_excel.jpg",
+    alt: "Pantalla de carga inicial de trabajadores desde plantilla Excel con validación previa",
+    caption: "Carga inicial desde Excel",
+    url: "app.sitecorp.cu/settings",
   },
 } as const;
 

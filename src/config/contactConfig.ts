@@ -1,12 +1,14 @@
 /**
  * Configuración centralizada de contacto comercial y conexión con Google Forms
- * ----------------------------------------------------------------------------
- * Mapea los campos del formulario de SiteCorp directamente a las entradas (`entry.*`)
- * del formulario de Google Forms del proyecto (`https://forms.gle/Y6zfrdpNnq9stBjs6`).
  */
 
 export const CONTACT_EMAIL: string =
-  import.meta.env.VITE_SITECORP_CONTACT_EMAIL || "imaceod96+sitecorp@gmail.com";
+  import.meta.env.VITE_SITECORP_CONTACT_EMAIL || "sitecorprh+ventas@protonmail.com";
+
+export const WHATSAPP_NUMBER_DISPLAY = "+53 5608 7639";
+export const WHATSAPP_DIRECT_URL = "https://wa.me/5356087639";
+export const WHATSAPP_DEMO_URL =
+  "https://wa.me/5356087639?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20Sitecorp";
 
 export const GOOGLE_FORM_SHORT_URL = "https://forms.gle/Y6zfrdpNnq9stBjs6";
 
@@ -19,20 +21,14 @@ export const GOOGLE_FORM_VIEW_URL: string = (
 
 export const GOOGLE_FORM_RESPONSE_URL = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
 
-/**
- * IDs exactos de cada campo dentro del Google Form de SiteCorp
- */
 export const GOOGLE_FORM_ENTRIES = {
-  nombre: "entry.252411663", // Nombre del solicitante
-  empresa: "entry.545589378", // Nombre de la entidad
-  email: "entry.694825319", // Correo electrónico
-  empleados: "entry.215461061", // Cantidad de trabajadores
-  mensaje: "entry.1033627008", // Mensaje o comentarios adicionales (Retos organizativos)
+  nombre: "entry.252411663",
+  empresa: "entry.545589378",
+  email: "entry.694825319",
+  empleados: "entry.215461061",
+  mensaje: "entry.1033627008",
 } as const;
 
-/**
- * Intervalos de cantidad de trabajadores idénticos a las opciones configuradas en el Google Form
- */
 export const WORKER_COUNT_OPTIONS = [
   { value: "Menos de 50 empleados", label: "Menos de 50 empleados" },
   { value: "50 a 250 empleados", label: "50 a 250 empleados" },
@@ -44,39 +40,25 @@ export interface DemoFormPayload {
   nombre: string;
   empresa: string;
   email: string;
+  telefono?: string;
   empleados: string;
   mensaje: string;
 }
 
-/**
- * Genera la URL del Google Form con todos los campos pre-rellenados (`usp=pp_url`)
- */
-export function buildPrefilledGoogleFormUrl(payload: DemoFormPayload): string {
-  const params = new URLSearchParams({
-    usp: "pp_url",
-    [GOOGLE_FORM_ENTRIES.nombre]: payload.nombre.trim(),
-    [GOOGLE_FORM_ENTRIES.empresa]: payload.empresa.trim(),
-    [GOOGLE_FORM_ENTRIES.email]: payload.email.trim(),
-    [GOOGLE_FORM_ENTRIES.empleados]: payload.empleados,
-  });
-
-  if (payload.mensaje.trim()) {
-    params.set(GOOGLE_FORM_ENTRIES.mensaje, payload.mensaje.trim());
-  }
-
-  return `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform?${params.toString()}`;
-}
-
-/**
- * Envía los datos del formulario directamente a los campos correspondientes de Google Forms
- */
 export async function submitToGoogleForms(payload: DemoFormPayload): Promise<boolean> {
   const formData = new URLSearchParams();
+  const messageWithPhone = [
+    payload.telefono?.trim() ? `Teléfono: ${payload.telefono.trim()}` : "",
+    payload.mensaje.trim(),
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
   formData.append(GOOGLE_FORM_ENTRIES.nombre, payload.nombre.trim());
   formData.append(GOOGLE_FORM_ENTRIES.empresa, payload.empresa.trim());
   formData.append(GOOGLE_FORM_ENTRIES.email, payload.email.trim());
   formData.append(GOOGLE_FORM_ENTRIES.empleados, payload.empleados);
-  formData.append(GOOGLE_FORM_ENTRIES.mensaje, payload.mensaje.trim());
+  formData.append(GOOGLE_FORM_ENTRIES.mensaje, messageWithPhone);
 
   try {
     await fetch(GOOGLE_FORM_RESPONSE_URL, {

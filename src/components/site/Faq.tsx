@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -8,90 +9,97 @@ import { ArrowRight, HelpCircle } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { Section, SectionHeading } from "./Layout";
 
-interface FaqProps {
-  onRequestDemo?: () => void;
+interface FaqItem {
+  question: string;
+  answer: ReactNode;
 }
 
-const FAQS = [
+const FAQS: FaqItem[] = [
   {
-    question: "¿Qué es exactamente Sitecorp y a quién está dirigido?",
+    question: "¿Qué es Sitecorp y para quién es?",
     answer:
-      "Sitecorp es una plataforma de software empresarial para centralizar la gestión organizativa y los recursos humanos. Está diseñada para directores generales, responsables de RR. HH., directores de operaciones y administradores de empresas medianas, grupos corporativos y entidades con Unidades Empresariales de Base (UEB).",
+      "Sitecorp es una plataforma de gestión de Capital Humano diseñada para grupos empresariales, empresas estatales, UEBs y organizaciones cubanas. Centraliza plantilla y Anexo 14B, expedientes laborales, contratación, prenómina, vacaciones, capacitación y SST en un mismo sistema.",
   },
   {
-    question: "¿Cómo se traslada nuestra estructura actual y los datos de personal a la plataforma?",
+    question: "¿Sirve para un grupo con varias empresas y UEBs?",
     answer:
-      "El proceso comienza con la carga guiada de tu organigrama y niveles de mando. A continuación, se importan las plazas presupuestadas aprobadas y las fichas de trabajadores mediante plantillas estandarizadas. Nuestro equipo de consultoría acompaña a tu organización durante toda la fase de configuración inicial.",
+      "Sí. Puedes manejar todo el árbol Grupo → Empresa → UEB dentro de la misma plataforma y cambiar de entidad en un clic. Cada unidad opera con sus propios datos mientras la dirección consulta la situación consolidada.",
   },
   {
-    question: "¿Permite gestionar varias empresas filiales o UEBs en una misma cuenta?",
+    question: "¿Cómo pasamos los datos desde Excel?",
     answer:
-      "Sí. Sitecorp cuenta con arquitectura multi-entidad nativa. Permite modelar simultáneamente holdings, empresas subsidiarias y Unidades Empresariales de Base, aplicando separación estricta de permisos para que cada gestor vea únicamente su unidad, mientras la dirección general mantiene una visión consolidada transversal.",
+      "Descargas la plantilla Excel oficial desde Ajustes y subes la información de tus trabajadores. El sistema revisa y valida los datos antes de importarlos para evitar errores o duplicidades.",
   },
   {
-    question: "¿Cómo funciona el control de plantillas presupuestadas frente a las operativas?",
+    question: "¿Calcula la prenómina y se puede exportar?",
     answer:
-      "La plataforma permite fijar el cuadro de plazas autorizadas por presupuesto para cada departamento o unidad. Conforme se producen contrataciones, promociones o bajas, el sistema actualiza en tiempo real el porcentaje de cobertura y señala con exactitud qué plazas permanecen vacantes o en proceso de selección.",
+      "Sí. Cada mes la prenómina se calcula a partir de la plantilla, la escala salarial, el pago por antigüedad, los días trabajados y las incidencias. Puedes revisar los totales, cerrar el período y exportarlo directamente a Excel.",
   },
   {
-    question: "¿Se pueden definir escalas salariales personalizadas y políticas retributivas?",
+    question: "¿Incluye vacaciones, certificados médicos, capacitación y SST?",
     answer:
-      "Absolutamente. Puedes configurar escalas salariales con sus respectivos niveles, grupos y bandas (mínimos y máximos), adaptándolas tanto a convenios colectivos como a baremos corporativos específicos. La información salarial solo es visible para perfiles debidamente autorizados.",
+      "Sí. Controla saldos y devengos de vacaciones con avisos de límite, registra certificados médicos emitiendo el modelo SC-4-04, organiza el plan anual de capacitación y gestiona todo el módulo de Seguridad y Salud en el Trabajo.",
   },
   {
-    question: "¿Qué garantías de seguridad y trazabilidad ofrece el sistema?",
+    question: "¿Funciona en la nube o en nuestro servidor?",
     answer:
-      "Sitecorp incorpora control de acceso granular basado en roles (RBAC), restricción estricta de visibilidad para datos retributivos sensibles y un registro de auditoría inmutable que documenta la fecha, el usuario y el detalle de cada cambio efectuado en la organización.",
+      "Sitecorp funciona en la nube. Solo necesitas un navegador y conexión a internet para entrar en app.sitecorp.cu. No hay que instalar programas ni mantener servidores.",
   },
   {
-    question: "¿Cómo es el proceso de demostración y evaluación?",
+    question: "¿Quién puede ver los salarios y los datos personales?",
     answer:
-      "Tras solicitar la demo, coordinamos una sesión práctica por videoconferencia guiada por un especialista. En ella analizamos la estructura organizativa de tu empresa y mostramos sobre un entorno real cómo se gestionarían tus departamentos, plantillas y contratos.",
+      "Únicamente las personas a las que asignes esos permisos dentro de su entidad. Puedes crear roles propios para dirección, especialistas de Capital Humano o responsables de área y restringir el acceso a salarios y expedientes.",
+  },
+  {
+    question: "¿Cumple con la Ley 149/2022?",
+    answer:
+      "Sí. Sitecorp está pensado para cumplir con la Ley No. 116 (Código de Trabajo) y la Ley No. 149/2022 de Protección de Datos Personales, aplicando separación por entidad, permisos por rol y registro de cambios.",
+  },
+  {
+    question: "¿Cuánto cuesta?",
+    answer:
+      "El precio depende de la cantidad de entidades y trabajadores de tu organización. Tras la demostración te enviamos una propuesta ajustada al tamaño de tu entidad. La implantación dura unas 4 semanas, con la configuración inicial y la capacitación incluidas.",
+  },
+  {
+    question: "¿Cómo es la demostración?",
+    answer:
+      "Es una sesión práctica de unos 30 minutos donde te mostramos la plataforma en vivo con un ejemplo parecido a tu organización. Revisamos contigo la plantilla, los contratos, la prenómina y resolvemos todas las dudas de tu equipo.",
   },
 ];
 
-export function Faq({ onRequestDemo }: FaqProps) {
+export function Faq() {
   return (
-    <Section id="faq" tone="white" className="py-20 sm:py-24">
+    <Section id="faq" tone="mist" className="py-20 sm:py-24">
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Preguntas Frecuentes"
-            title="Claridad sobre cómo Sitecorp se adapta a tu entidad"
-            description="Respuestas directas a las dudas habituales sobre modelos organizativos, implantación, seguridad y gestión de plantillas."
+            eyebrow="Preguntas frecuentes"
+            title="Respuestas claras antes de solicitar tu demostración"
+            description="Resolvemos las dudas habituales de directivos y especialistas de Capital Humano sobre implantación, uso diario y seguridad."
           />
 
           <Reveal delay={120} className="mt-8">
-            <div className="rounded-2xl border border-surface-line bg-surface-mist p-6">
+            <div className="rounded-2xl border border-surface-line bg-white p-6 shadow-soft">
               <div className="flex items-center gap-2 text-brand-600">
-                <HelpCircle className="h-5 w-5" />
+                <HelpCircle className="h-5 w-5" aria-hidden />
                 <h3 className="font-display text-base font-bold text-ink">
-                  ¿Tienes una consulta específica sobre tu sector?
+                  ¿Tienes otra duda sobre tu entidad?
                 </h3>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                Nuestro equipo de especialistas organizativos analiza sin compromiso el encaje de
-                tu organigrama y volumen de plantilla.
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                Escríbenos o solicita una demostración guiada y revisamos tu estructura sin compromiso.
               </p>
-              {onRequestDemo ? (
-                <button
-                  type="button"
-                  onClick={onRequestDemo}
-                  className="group mt-4 inline-flex items-center gap-2 text-xs font-bold text-brand-600 hover:text-brand-700"
-                >
-                  Solicitar consulta personalizada
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </button>
-              ) : (
-                <a
-                  href="#contacto"
-                  className="group mt-4 inline-flex items-center gap-2 text-xs font-bold text-brand-600 hover:text-brand-700"
-                >
-                  Contactar con nuestro equipo
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </a>
-              )}
+              <a
+                href="#contacto"
+                className="group mt-4 inline-flex items-center gap-2 text-xs font-bold text-brand-600 hover:text-brand-700"
+              >
+                Solicitar demostración
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </a>
             </div>
           </Reveal>
         </div>
@@ -100,7 +108,7 @@ export function Faq({ onRequestDemo }: FaqProps) {
           <Accordion
             type="single"
             collapsible
-            className="divide-y divide-surface-line rounded-2xl border border-surface-line bg-white px-5 sm:px-6 shadow-sm"
+            className="divide-y divide-surface-line rounded-2xl border border-surface-line bg-white px-5 shadow-sm sm:px-6"
           >
             {FAQS.map((faq, index) => (
               <AccordionItem key={faq.question} value={`faq-${index}`} className="border-b-0">

@@ -1,539 +1,593 @@
-import { useState, useId } from "react";
+import { useEffect, useState } from "react";
 import {
-  Building2,
-  Users,
-  Briefcase,
-  FileText,
-  CalendarCheck2,
-  ShieldCheck,
-  Check,
+  ArrowLeftRight,
   ArrowRight,
-  Layers,
-  Sparkles,
+  Briefcase,
+  Building2,
+  CalendarCheck2,
+  Check,
+  ChevronDown,
   Coins,
   Expand,
+  FileSpreadsheet,
+  GraduationCap,
+  HardHat,
+  LayoutDashboard,
+  ShieldCheck,
+  Users,
   X,
 } from "lucide-react";
 import { Section, SectionHeading } from "./Layout";
 import { Reveal } from "./Reveal";
 import { AppFrame } from "./mockups/AppFrame";
-import { Button } from "@/components/ui/button";
-import { PRODUCT_SCREENSHOTS, ScreenshotKey } from "@/lib/screenshots";
+import { PRODUCT_SCREENSHOTS, type ScreenshotKey } from "@/lib/screenshots";
 
 export interface PlatformExplorerProps {
-  onRequestDemo: (moduleName?: string) => void;
+  activeModuleId: string;
+  onSelectModule: (moduleId: string) => void;
 }
 
-interface ModuleData {
+export interface ModuleItem {
   id: string;
-  name: string;
-  shortLabel: string;
-  icon: typeof Building2;
-  badge: string;
+  tabLabel: string;
+  icon: typeof LayoutDashboard;
   title: string;
   description: string;
-  capabilities: {
-    title: string;
-    description: string;
-  }[];
-  screenshots: {
+  points: string[];
+  images: {
     key: ScreenshotKey;
-    tabLabel: string;
+    caption: string;
   }[];
 }
 
-const MODULES: ModuleData[] = [
+export const PLATFORM_MODULES: ModuleItem[] = [
+  {
+    id: "resumen",
+    tabLabel: "Resumen",
+    icon: LayoutDashboard,
+    title: "El estado de tu plantilla de un vistazo",
+    description:
+      "Al entrar ves la plantilla autorizada, los trabajadores activos, las vacantes y el porcentaje de ocupación, con avisos de contratos vencidos y datos por completar.",
+    points: [
+      "Indicadores al momento",
+      "Avisos de contratos vencidos",
+      "Gráficos por edad, sexo y nivel académico",
+      "Vista de una entidad o del grupo",
+    ],
+    images: [
+      { key: "heroResumen", caption: "Resumen ejecutivo de la entidad" },
+      { key: "resumenAlertas", caption: "Avisos de contratos vencidos" },
+      { key: "resumenReportes", caption: "Reportes de la plantilla por edad y sexo" },
+    ],
+  },
   {
     id: "organizacion",
-    name: "Organización",
-    shortLabel: "Estructura",
+    tabLabel: "Organización",
     icon: Building2,
-    badge: "Arquitectura Multi-Entidad",
-    title: "Grupos Empresariales, Empresas y UEBs en una estructura viva",
+    title: "Grupo, empresas y UEBs en una misma plataforma",
     description:
-      "Modela con total fidelidad tu jerarquía corporativa: alterna en un clic entre el Grupo Empresarial, sus Empresas filiales y sus Unidades Empresariales de Base (UEB), o consolida indicadores incluyendo todas las entidades descendientes.",
-    capabilities: [
-      {
-        title: "Selector jerárquico de entidades (Grupo → Empresa → UEB)",
-        description:
-          "Navegación en árbol por todas las entidades disponibles con buscador rápido y etiquetas por nivel.",
-      },
-      {
-        title: "Alcance 'Esta entidad' vs 'Entidad + descendientes'",
-        description:
-          "Consulta el resumen ejecutivo de una unidad aislada o consolida automáticamente todas sus UEBs subordinadas.",
-      },
-      {
-        title: "Distribución por área y categoría ocupacional",
-        description:
-          "Visualiza al instante el desglose de trabajadores por dirección corporativa y categoría (Cuadro, Técnico, etc.).",
-      },
-      {
-        title: "Espacios de trabajo independientes y seguros",
-        description:
-          "Cada entidad mantiene su propia plantilla, contratos y configuración bajo una misma plataforma.",
-      },
+      "Cambias en un clic entre el grupo, sus empresas y sus UEBs. Cada entidad trabaja con sus propios datos y la dirección ve el consolidado.",
+    points: [
+      "Árbol Grupo → Empresa → UEB",
+      "Buscador de entidades",
+      "Datos separados por entidad",
+      "Vista consolidada",
     ],
-    screenshots: [
-      { key: "entidades", tabLabel: "Selector de Entidades (UEBs)" },
-      { key: "resumen", tabLabel: "Resumen Consolidado" },
+    images: [
+      { key: "organizacionSelectorActual", caption: "Selector de entidades" },
+      { key: "organizacionArbol", caption: "Árbol de entidades disponibles" },
     ],
   },
   {
     id: "personas",
-    name: "Personas",
-    shortLabel: "Trabajadores",
+    tabLabel: "Personas",
     icon: Users,
-    badge: "Directorio & Expediente",
-    title: "Directorio de trabajadores, candidatos y reingresos",
+    title: "El expediente completo de cada trabajador",
     description:
-      "Centraliza el padrón de personas que pertenecen a cada entidad con su código único de trabajador, carné de identidad, datos de contacto, estado de completitud de su ficha y vínculo directo con la plantilla autorizada.",
-    capabilities: [
-      {
-        title: "Estado de expediente y vínculo a plantilla",
-        description:
-          "Indicadores inmediatos que confirman si el trabajador está 'Vinculado a plantilla' y tiene 'Ficha completa'.",
-      },
-      {
-        title: "Gestión diferenciada: Candidatos, Trabajadores y Reingresos",
-        description:
-          "Flujo ordenado desde la bolsa de candidatos activos hasta el alta definitiva o reincorporación.",
-      },
-      {
-        title: "Codificación unívoca y búsqueda rápida",
-        description:
-          "Localiza cualquier persona al instante por nombre, código interno (ej. TRB-050BA5), CI o correo.",
-      },
-      {
-        title: "Filtros multicriterio por entidad",
-        description:
-          "Segmentación ágil del personal activo dentro de cada empresa o Unidad Empresarial de Base.",
-      },
+      "Cada trabajador tiene una ficha con datos personales, contrato vigente, documentos, vacaciones y certificados médicos. Los candidatos se registran antes de contratar y sus datos pasan solos a la ficha.",
+    points: [
+      "Buscador por nombre, carné o código",
+      "Ficha con historial",
+      "Contrato vigente y anexos",
+      "Expediente documental en PDF",
     ],
-    screenshots: [{ key: "trabajadores", tabLabel: "Directorio de Trabajadores" }],
+    images: [
+      { key: "personasDirectorio", caption: "Directorio de trabajadores" },
+      { key: "personasDatosPersonales", caption: "Ficha: datos personales" },
+      { key: "personasContrato", caption: "Ficha: contrato, jornada y salario" },
+      { key: "personasDocumentos", caption: "Ficha: expediente documental" },
+      { key: "personasCandidatos", caption: "Listado de candidatos" },
+    ],
   },
   {
-    id: "plantillas",
-    name: "Plantilla & Anexo 14B",
-    shortLabel: "Plantilla",
-    icon: Layers,
-    badge: "Control de Plazas",
-    title: "Estructura del Anexo 14B: plazas autorizadas, ocupadas y vacantes",
+    id: "plantilla",
+    tabLabel: "Plantilla y Anexo 14B",
+    icon: FileSpreadsheet,
+    title: "Tu plantilla organizada igual que el Anexo 14B",
     description:
-      "Controla la estructura organizativa exacta de la entidad (Área → Cargo/Puesto → capacidad autorizada, ocupación y vacantes), con soporte nativo para exportar el Anexo 14B oficial y migrar trabajadores entre plazas.",
-    capabilities: [
-      {
-        title: "Estructura idéntica al Anexo 14B oficial",
-        description:
-          "Organización por Direcciones y Áreas con el detalle de cada cargo, categoría ocupacional y grupo escala.",
-      },
-      {
-        title: "Exportación directa del Anexo 14B",
-        description:
-          "Genera y descarga el reporte oficial del Anexo 14B listo para auditorías, comités y organismos superiores.",
-      },
-      {
-        title: "Control de capacidad autorizada vs ocupación real",
-        description:
-          "Supervisa en tiempo real cuántas plazas están aprobadas, cuántas ocupadas y cuántas vacantes quedan por área.",
-      },
-      {
-        title: "Migración guiada de trabajadores",
-        description:
-          "Reubica o migra trabajadores entre plazas y áreas manteniendo la coherencia salarial y estructural.",
-      },
+      "La plantilla se ordena por área, cargo y puesto. Ves las plazas ocupadas y vacantes y exportas el Anexo 14B cuando lo pidan.",
+    points: [
+      "Plazas autorizadas, ocupadas y vacantes",
+      "Exportar Anexo 14B",
+      "Nuevo trabajador o migración desde la plantilla",
+      "Configurar estructura",
     ],
-    screenshots: [{ key: "plantilla", tabLabel: "Plantilla y Anexo 14B" }],
+    images: [
+      { key: "plantillaAnexo14b", caption: "Plantilla por área con Exportar Anexo14B" },
+      { key: "plantillaPlazasVacantes", caption: "Plazas ocupadas y vacantes por cargo" },
+    ],
   },
   {
     id: "contratacion",
-    name: "Contratación",
-    shortLabel: "Contratos",
+    tabLabel: "Contratación",
     icon: Briefcase,
-    badge: "Cobertura de Vacantes",
-    title: "Cobertura controlada de vacantes sobre la plantilla autorizada",
+    title: "Cubre las vacantes sin papeleo",
     description:
-      "Incorpora trabajadores cubriendo directamente las plazas disponibles en la plantilla autorizada de la entidad. El sistema impide sobrecupos y vincula cada contrato al puesto, categoría ocupacional y salario oficial correspondiente.",
-    capabilities: [
-      {
-        title: "Panel en vivo de puestos con vacantes",
-        description:
-          "Identifica al instante qué cargos tienen plazas libres ('CON VACANTES') y cuáles están al 100% ('CUBIERTO').",
-      },
-      {
-        title: "Flujo directo 'Cubrir puesto'",
-        description:
-          "Inicia la contratación desde la propia plaza vacante heredando automáticamente su área, escala y salario.",
-      },
-      {
-        title: "Control de contratos vigentes y vencimientos",
-        description:
-          "Seguimiento de contratos por tiempo indeterminado, determinado y alertas de próximos a vencer.",
-      },
-      {
-        title: "Trazabilidad de movimientos y anexos",
-        description:
-          "Cada alta, cambio de plaza o suplemento queda registrado en el historial contractual del trabajador.",
-      },
+      "Ves qué puestos tienen vacantes y los cubres desde la misma pantalla. Eliges persona, tipo de contrato y fecha, y el sistema completa puesto, salario y funciones.",
+    points: [
+      "Vacantes al momento",
+      "Búsqueda de candidatos",
+      "Funciones por puesto",
+      "Pluriempleo",
     ],
-    screenshots: [{ key: "contratacion", tabLabel: "Cobertura de Vacantes" }],
+    images: [
+      { key: "contratacionVacantes", caption: "Puestos cubiertos y con vacantes" },
+      { key: "contratacionCubrirPuesto", caption: "Formulario para cubrir un puesto" },
+    ],
   },
   {
-    id: "escalas",
-    name: "Escalas Salariales",
-    shortLabel: "Escalas",
+    id: "prenomina",
+    tabLabel: "Prenómina",
     icon: Coins,
-    badge: "Clasificador 24 Grupos",
-    title: "Clasificador salarial de complejidad (Grupos I al XXIV)",
+    title: "La prenómina del mes, lista para pagar",
     description:
-      "Configura la escala salarial oficial de la entidad según su régimen (Empresarial o Presupuestado) a través de los 24 grupos de complejidad, con actualización inmediata en los cargos de la plantilla y registro histórico de modificaciones.",
-    capabilities: [
-      {
-        title: "24 Grupos de complejidad (I al XXIV)",
-        description:
-          "Gestión completa del clasificador salarial (ej. de 2 800,00 a 16 200,00 CUP) con estado activo por grupo.",
-      },
-      {
-        title: "Adaptación por Régimen (Empresarial / Presupuestado)",
-        description:
-          "Define las tarifas salariales propias de cada grupo o empresa manteniendo la estructura normativa.",
-      },
-      {
-        title: "Actualización salarial con historial",
-        description:
-          "Modifica el salario de cualquier grupo escala ('Cambiar salario') conservando la trazabilidad en 'Ver historial'.",
-      },
-      {
-        title: "Sincronización automática con la Plantilla",
-        description:
-          "Cada cargo en el Anexo 14B refleja automáticamente el salario vigente de su Grupo Escala asignado.",
-      },
+      "Cada mes la prenómina sale de la plantilla, el salario, los días trabajados y las incidencias. Cierras el período, lo exportas a Excel y queda guardado. Los salarios salen de la escala de la entidad y del pago por antigüedad.",
+    points: [
+      "Días y horas calculados",
+      "Prenómina ordinaria y de feriados",
+      "Exportar a Excel",
+      "Historial de períodos",
     ],
-    screenshots: [{ key: "escalaSalarial", tabLabel: "Escala Salarial (Grupos I–XXIV)" }],
+    images: [
+      { key: "prenominaDetalle", caption: "Prenómina de octubre cerrada" },
+      { key: "prenominaPeriodos", caption: "Períodos de prenómina" },
+      { key: "prenominaEscalaSalarial", caption: "Escala salarial de la entidad" },
+    ],
   },
   {
-    id: "documentos",
-    name: "Documentos",
-    shortLabel: "Documentación",
-    icon: FileText,
-    badge: "Plantillas Word Dinámicas",
-    title: "Plantillas Word (.doc / .docx) con autocompletado de datos reales",
-    description:
-      "Sube los modelos oficiales de tu entidad en formato Word (.doc o .docx) con marcadores dinámicos como {{{worker.full_name}}} para generar contratos, anexos, resoluciones y el modelo SC-4-04 listos para firmar.",
-    capabilities: [
-      {
-        title: "Catálogo completo de documentos laborales",
-        description:
-          "Contratos Determinados e Indeterminados, Anexos, Modelo SC-4-04, Resoluciones y Movimientos de Nómina.",
-      },
-      {
-        title: "Respeta el diseño Word original de tu empresa",
-        description:
-          "Carga tus propios archivos .doc y .docx con tus encabezados, logos y cláusulas jurídicas específicas.",
-      },
-      {
-        title: "Marcadores dinámicos inteligentes",
-        description:
-          "El sistema sustituye automáticamente variables del trabajador, cargo, salario y entidad al generar el documento.",
-      },
-      {
-        title: "Control de documentos pendientes",
-        description:
-          "Módulo dedicado en el menú lateral para dar seguimiento a la documentación laboral pendiente de firma o entrega.",
-      },
-    ],
-    screenshots: [{ key: "documentos", tabLabel: "Plantillas Word (.docx)" }],
-  },
-  {
-    id: "gestion-laboral",
-    name: "Gestión Laboral",
-    shortLabel: "Laboral",
+    id: "vacaciones",
+    tabLabel: "Vacaciones y licencias",
     icon: CalendarCheck2,
-    badge: "Vacaciones, Licencias & SC-4-04",
-    title: "Saldos de vacaciones, certificados médicos y prenómina",
+    title: "Vacaciones y certificados médicos al día",
     description:
-      "Administra con precisión los saldos y devengos mensuales de vacaciones (+1.92 días), controla el límite de 24 días acumulados y registra certificados médicos en PDF generando automáticamente el Modelo SC-4-04.",
-    capabilities: [
-      {
-        title: "Saldos, devengos (+1.92) y proyección de vacaciones",
-        description:
-          "Visualiza por trabajador el saldo disponible, próximo devengo, saldo proyectado y alertas del límite de 24 días.",
-      },
-      {
-        title: "Registro de Certificados Médicos con respaldo PDF",
-        description:
-          "Almacena fechas de salida y reincorporación, días de afectación y el archivo PDF digitalizado del certificado.",
-      },
-      {
-        title: "Generación directa del Modelo SC-4-04",
-        description:
-          "Emite en un clic la Notificación oficial de Vacaciones, Deducciones, Licencias y Subsidios (SC-4-04).",
-      },
-      {
-        title: "Integración con Capacitación, SST y Prenómina",
-        description:
-          "Conecta las incidencias del período con la preparación de la prenómina, capacitación y seguridad y salud (SST).",
-      },
+      "Cada trabajador tiene su saldo, su próximo devengo y su historial. Los certificados médicos se registran con fechas y documento, y se genera el modelo SC-4-04.",
+    points: [
+      "Saldo y devengo automático",
+      "Aviso de límite de acumulación",
+      "Modelo SC-4-04",
+      "Historial por trabajador",
     ],
-    screenshots: [
-      { key: "vacaciones", tabLabel: "Saldos de Vacaciones" },
-      { key: "licencias", tabLabel: "Certificados Médicos & SC-4-04" },
+    images: [
+      { key: "vacacionesSaldos", caption: "Saldos de vacaciones" },
+      { key: "vacacionesFicha", caption: "Vacaciones de un trabajador" },
+      { key: "vacacionesLicencias", caption: "Registro de certificados médicos" },
     ],
   },
   {
-    id: "administracion",
-    name: "Seguridad y Roles",
-    shortLabel: "Seguridad",
-    icon: ShieldCheck,
-    badge: "RBAC · 47 Permisos",
-    title: "Roles internos a medida con catálogo de 47 permisos granulares",
+    id: "capacitacion",
+    tabLabel: "Capacitación",
+    icon: GraduationCap,
+    title: "El plan de capacitación de todo el año",
     description:
-      "Define roles específicos por entidad seleccionando con precisión quirúrgica entre 47 permisos internos controlados por base de datos: desde lectura de organigrama hasta gestión de plantilla, contratación o importación inicial.",
-    capabilities: [
-      {
-        title: "Catálogo controlado de 47 permisos internos",
-        description:
-          "Permisos granulares agrupados por dominio: Organización, Usuarios, Roles, Candidatos, Plantilla, Trabajadores y Contratación.",
-      },
-      {
-        title: "Separación estricta entre .view y .manage",
-        description:
-          "Otorga acceso de solo consulta (ej. workers.view) o capacidad de edición (workers.manage) según el cargo.",
-      },
-      {
-        title: "Roles internos aislados por entidad",
-        description:
-          "Cada empresa o UEB puede contar con sus propios roles operativos sin comprometer otras entidades del grupo.",
-      },
-      {
-        title: "Control de invitaciones e importación masiva",
-        description:
-          "Permisos dedicados para invitar usuarios (users.invite) o ejecutar cargas iniciales (workers.initial_import).",
-      },
+      "Planificas el calendario anual por área, guardas los temas con sus documentos Word y PDF y marcas quién participó. Lo recibido queda en la ficha del trabajador.",
+    points: [
+      "Calendario anual",
+      "Carpetas por área",
+      "Documentos por tema",
+      "Participantes por sesión",
     ],
-    screenshots: [{ key: "rolesPermisos", tabLabel: "Matriz de 47 Permisos" }],
+    images: [
+      { key: "capacitacionCalendario", caption: "Calendario anual de capacitaciones" },
+      { key: "capacitacionCarpetas", caption: "Carpetas por área con temas y sesiones" },
+    ],
+  },
+  {
+    id: "sst",
+    tabLabel: "SST",
+    icon: HardHat,
+    title: "Seguridad y Salud en el Trabajo en un solo módulo",
+    description:
+      "Capacitaciones de seguridad por cargo, matriz de riesgos y plan de medidas, equipos de protección, inspecciones, accidentes, salud ocupacional y comité.",
+    points: [
+      "Matriz probabilidad × severidad",
+      "EPP por cargo y entregas",
+      "Registro de accidentes e incidentes",
+      "Chequeos de aptitud",
+    ],
+    images: [
+      { key: "sstPanel", caption: "Panel de SST" },
+      { key: "sstMatrizRiesgos", caption: "Matriz de riesgos" },
+      { key: "sstEpp", caption: "Equipos de protección por cargo" },
+      { key: "sstAccidentesSalud", caption: "Accidentes y control de aptitud" },
+    ],
+  },
+  {
+    id: "altas-bajas",
+    tabLabel: "Altas y bajas",
+    icon: ArrowLeftRight,
+    title: "El registro de altas y bajas, siempre completo",
+    description:
+      "Cada alta, baja y reincorporación queda registrada con número, fecha, procedencia y motivo, y se exporta a Excel en el formato oficial.",
+    points: [
+      "Historial de la entidad",
+      "Reincorporaciones sin duplicar al trabajador",
+      "Aviso de datos incompletos",
+      "Exportar a Excel",
+    ],
+    images: [
+      { key: "altasBajasRegistro", caption: "Registro de altas y bajas" },
+    ],
+  },
+  {
+    id: "seguridad",
+    tabLabel: "Seguridad y roles",
+    icon: ShieldCheck,
+    title: "Cada persona ve solo lo que le corresponde",
+    description:
+      "Creas los roles de cada entidad y eliges qué puede ver o modificar cada uno entre 47 permisos. Un usuario de una UEB no ve los datos de otra y cada cambio queda registrado.",
+    points: [
+      "Roles por entidad",
+      "Salarios protegidos",
+      "Permisos para ver o gestionar",
+      "Historial para auditorías",
+    ],
+    images: [
+      { key: "seguridadPermisosRol", caption: "Permisos del rol Administrador" },
+    ],
   },
 ];
 
-export function PlatformExplorer({ onRequestDemo }: PlatformExplorerProps) {
-  const [selectedId, setSelectedId] = useState("organizacion");
-  const [subShotIndex, setSubShotIndex] = useState(0);
-  const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
-  const tablistId = useId();
+export function PlatformExplorer({
+  activeModuleId,
+  onSelectModule,
+}: PlatformExplorerProps) {
+  const [imageIndices, setImageIndices] = useState<Record<string, number>>({});
+  const [zoomedImage, setZoomedImage] = useState<{
+    src: string;
+    alt: string;
+    caption: string;
+  } | null>(null);
 
-  const activeModule = MODULES.find((m) => m.id === selectedId) || MODULES[0];
-  const currentScreenshotEntry =
-    activeModule.screenshots[subShotIndex] || activeModule.screenshots[0];
-  const currentShot = PRODUCT_SCREENSHOTS[currentScreenshotEntry.key];
+  const activeModule =
+    PLATFORM_MODULES.find((m) => m.id === activeModuleId) || PLATFORM_MODULES[0];
+  const currentImgIndex = imageIndices[activeModule.id] ?? 0;
+  const currentImgEntry =
+    activeModule.images[currentImgIndex] || activeModule.images[0];
+  const currentShot = PRODUCT_SCREENSHOTS[currentImgEntry.key];
 
-  const handleModuleChange = (id: string) => {
-    setSelectedId(id);
-    setSubShotIndex(0);
+  // Reset to first image if out of range when switching modules
+  useEffect(() => {
+    if (imageIndices[activeModule.id] === undefined) {
+      setImageIndices((prev) => ({ ...prev, [activeModule.id]: 0 }));
+    }
+  }, [activeModule.id, imageIndices]);
+
+  const setModuleImageIndex = (modId: string, idx: number) => {
+    setImageIndices((prev) => ({ ...prev, [modId]: idx }));
   };
 
   return (
-    <Section id="explorador" tone="white" className="relative pt-12 pb-24">
-      {/* Subtle background glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/4 -z-10 flex justify-center">
-        <div className="h-96 w-[800px] rounded-full bg-teal-50/70 blur-3xl" />
-      </div>
-
+    <Section id="modulos" tone="mist" className="relative overflow-hidden py-20 sm:py-24">
       <SectionHeading
-        eyebrow="Explorador Interactivo con Capturas Reales"
-        title="Así luce y funciona SiteCorp por dentro"
-        description="Selecciona cualquiera de los 8 módulos reales del sistema para inspeccionar su interfaz, sus flujos de trabajo y la información exacta que gestiona."
+        eyebrow="Módulos de la plataforma"
+        title="Todo lo que gestiona Capital Humano, en un solo lugar"
+        description="Recorre las pantallas reales de Sitecorp módulo a módulo y comprueba cómo se conectan la plantilla, las personas, la prenómina, la capacitación y la SST."
       />
 
-      {/* Module Selector Tabs */}
-      <div className="mt-12">
-        <div
-          role="tablist"
-          id={tablistId}
-          aria-label="Módulos de la plataforma Sitecorp"
-          className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-surface-line bg-surface-mist p-2 sm:gap-2"
-        >
-          {MODULES.map((m) => {
-            const isSelected = m.id === selectedId;
-            const Icon = m.icon;
-            return (
-              <button
-                key={m.id}
-                role="tab"
-                id={`tab-${m.id}`}
-                aria-selected={isSelected}
-                aria-controls={`panel-${m.id}`}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => handleModuleChange(m.id)}
-                className={`group flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                  isSelected
-                    ? "bg-brand-500 text-white shadow-soft"
-                    : "text-ink-soft hover:bg-white hover:text-brand-600"
-                }`}
-              >
-                <Icon
-                  className={`h-4 w-4 shrink-0 transition-transform group-hover:scale-110 ${
-                    isSelected ? "text-accent-300" : "text-ink-muted"
-                  }`}
-                  aria-hidden
-                />
-                <span className="whitespace-nowrap">{m.name}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Dynamic Content Panel */}
-      <div
-        role="tabpanel"
-        id={`panel-${activeModule.id}`}
-        aria-labelledby={`tab-${activeModule.id}`}
-        className="mt-10"
-      >
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Left Column: Descriptive info & capabilities */}
-          <div className="lg:col-span-5">
-            <Reveal key={`info-${activeModule.id}`} delay={50}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-700">
-                <Sparkles className="h-3.5 w-3.5 text-accent-500" />
-                {activeModule.badge}
-              </div>
-
-              <h3 className="mt-3.5 text-2xl font-bold leading-tight text-ink sm:text-[1.75rem] font-display">
-                {activeModule.title}
-              </h3>
-
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
-                {activeModule.description}
-              </p>
-
-              <div className="mt-7 space-y-4">
-                {activeModule.capabilities.map((cap, i) => (
-                  <div key={i} className="flex items-start gap-3.5">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-teal-100 text-teal-700">
-                      <Check className="h-3.5 w-3.5" aria-hidden />
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-bold text-ink">{cap.title}</h4>
-                      <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                        {cap.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button
-                  onClick={() => onRequestDemo(activeModule.name)}
-                  className="group h-11 rounded-xl bg-brand-500 px-5 text-sm font-semibold text-white shadow-soft hover:bg-brand-600"
-                >
-                  Solicitar demo de {activeModule.name}
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+      {/* Desktop View: 11 Left Tabs + Right Details & Gallery */}
+      <div className="mx-auto mt-14 hidden max-w-[1200px] lg:block">
+        <div className="grid gap-7 lg:grid-cols-12 lg:items-start">
+          {/* Left Module Selector (11 modules) */}
+          <div className="lg:col-span-3 space-y-1.5" role="tablist" aria-label="Módulos de Sitecorp">
+            {PLATFORM_MODULES.map((mod) => {
+              const Icon = mod.icon;
+              const isSelected = mod.id === activeModule.id;
+              return (
                 <button
+                  key={mod.id}
                   type="button"
-                  onClick={() =>
-                    setZoomedImage({ src: currentShot.src, title: currentShot.title })
-                  }
-                  className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-surface-line bg-white px-4 text-xs font-semibold text-ink-soft hover:border-brand-300 hover:bg-brand-50"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => onSelectModule(mod.id)}
+                  className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+                    isSelected
+                      ? "border-brand-500 bg-white text-ink shadow-card ring-1 ring-brand-500/30"
+                      : "border-transparent bg-white/75 text-ink-soft hover:border-surface-line hover:bg-white hover:text-ink"
+                  }`}
                 >
-                  <Expand className="h-3.5 w-3.5" />
-                  Ampliar captura real
+                  <span
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
+                      isSelected
+                        ? "bg-brand-500 text-white"
+                        : "bg-surface-mist text-brand-600"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span className="text-xs font-bold leading-tight">{mod.tabLabel}</span>
                 </button>
-              </div>
-            </Reveal>
+              );
+            })}
           </div>
 
-          {/* Right Column: Real Product Screenshot inside AppFrame */}
-          <div className="lg:col-span-7">
-            <Reveal key={`mockup-${activeModule.id}-${currentShot.id}`} delay={100}>
-              <AppFrame url={currentShot.url} className="w-full shadow-lift">
-                <div className="bg-surface-mist p-3 sm:p-4">
-                  {/* Sub-view switcher if module has multiple screenshots */}
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-surface-line bg-white px-3 py-2">
-                    {activeModule.screenshots.length > 1 ? (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {activeModule.screenshots.map((shotItem, idx) => (
-                          <button
-                            key={shotItem.key}
-                            type="button"
-                            onClick={() => setSubShotIndex(idx)}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
-                              subShotIndex === idx
-                                ? "bg-brand-500 text-white shadow-sm"
-                                : "bg-surface-mist text-ink-soft hover:bg-teal-50 hover:text-teal-800"
-                            }`}
-                          >
-                            {shotItem.tabLabel}
-                          </button>
-                        ))}
-                      </div>
-                    ) : (
-                      <span className="text-xs font-bold text-ink">{currentShot.title}</span>
-                    )}
+          {/* Right Content & Gallery */}
+          <div className="lg:col-span-9">
+            <Reveal key={activeModule.id}>
+              <div className="rounded-2xl border border-surface-line bg-white p-6 shadow-card">
+                {/* Module Text + 3-4 Points */}
+                <div className="mb-6">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#AEE1EC] bg-[#F4FAFC] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#12434F]">
+                    {activeModule.tabLabel}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-extrabold text-ink">
+                    {activeModule.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+                    {activeModule.description}
+                  </p>
 
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {activeModule.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-center gap-2 text-xs font-semibold text-ink-soft sm:text-sm"
+                      >
+                        <Check className="h-4 w-4 shrink-0 text-teal-600" aria-hidden />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Large Browser Frame Image */}
+                <AppFrame
+                  url={currentShot.url}
+                  actions={
                     <button
                       type="button"
                       onClick={() =>
-                        setZoomedImage({ src: currentShot.src, title: currentShot.title })
+                        setZoomedImage({
+                          src: currentShot.src,
+                          alt: currentShot.alt,
+                          caption: currentImgEntry.caption,
+                        })
                       }
-                      className="inline-flex items-center gap-1 rounded-md bg-surface-mist px-2.5 py-1 text-[11px] font-semibold text-brand-600 hover:bg-brand-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-surface-line bg-surface-mist px-2.5 py-1 text-[11px] font-semibold text-brand-600 transition-colors hover:border-brand-300 hover:bg-brand-50"
                     >
-                      <Expand className="h-3 w-3" />
-                      Ver grande
+                      <Expand className="h-3 w-3" aria-hidden />
+                      Ampliar vista
                     </button>
-                  </div>
-
-                  {/* Screenshot Image Container */}
-                  <div
-                    onClick={() =>
-                      setZoomedImage({ src: currentShot.src, title: currentShot.title })
-                    }
-                    className="group relative cursor-zoom-in overflow-hidden rounded-xl border border-surface-line bg-white shadow-sm"
-                  >
-                    <img
-                      src={currentShot.src}
-                      alt={currentShot.title}
-                      className={`mx-auto h-auto ${
-                        currentShot.id === "entidades" ||
-                        currentShot.id === "documentos" ||
-                        currentShot.id === "rolesPermisos"
-                          ? "max-h-[480px] w-auto object-contain p-2"
-                          : "w-full object-cover"
-                      }`}
-                    />
-                    <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-ink/80 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                      <Expand className="h-3.5 w-3.5" />
-                      Clic para ampliar imagen
+                  }
+                >
+                  <div className="bg-surface-mist p-3">
+                    <div
+                      onClick={() =>
+                        setZoomedImage({
+                          src: currentShot.src,
+                          alt: currentShot.alt,
+                          caption: currentImgEntry.caption,
+                        })
+                      }
+                      className="group relative cursor-zoom-in overflow-hidden rounded-xl border border-surface-line bg-white shadow-sm"
+                    >
+                      <img
+                        src={currentShot.src}
+                        alt={currentShot.alt}
+                        loading="lazy"
+                        className={
+                          "portrait" in currentShot && currentShot.portrait
+                            ? "mx-auto max-h-[500px] w-auto object-contain p-2"
+                            : "h-auto w-full object-contain"
+                        }
+                      />
+                      <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-ink/85 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                        <Expand className="h-3.5 w-3.5" aria-hidden />
+                        Ampliar vista
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Highlights Footer */}
-                  <div className="mt-3 rounded-xl border border-surface-line bg-white p-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-                      Detalles visibles en esta pantalla real:
+                    {/* Pie de foto */}
+                    <p className="mt-2.5 text-center text-xs font-semibold text-ink-soft">
+                      {currentImgEntry.caption}
                     </p>
-                    <ul className="mt-1.5 space-y-1">
-                      {currentShot.highlights.map((h, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs text-ink-soft">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
-                </div>
-              </AppFrame>
+                </AppFrame>
+
+                {/* Clickable Thumbnails below (when module has 2+ images, or always nicely aligned) */}
+                {activeModule.images.length > 1 && (
+                  <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+                    {activeModule.images.map((imgItem, idx) => {
+                      const thumbShot = PRODUCT_SCREENSHOTS[imgItem.key];
+                      const isCurrent = idx === currentImgIndex;
+                      return (
+                        <button
+                          key={imgItem.key}
+                          type="button"
+                          onClick={() => setModuleImageIndex(activeModule.id, idx)}
+                          className={`group overflow-hidden rounded-xl border bg-surface-mist p-1.5 text-left transition-all ${
+                            isCurrent
+                              ? "border-brand-500 ring-2 ring-brand-500/25 bg-white shadow-sm"
+                              : "border-surface-line opacity-80 hover:border-brand-300 hover:opacity-100"
+                          }`}
+                        >
+                          <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-white">
+                            <img
+                              src={thumbShot.src}
+                              alt={thumbShot.alt}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </div>
+                          <p className="mt-1.5 line-clamp-2 text-[11px] font-semibold leading-snug text-ink-soft group-hover:text-brand-600">
+                            {imgItem.caption}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </Reveal>
           </div>
         </div>
+      </div>
+
+      {/* Mobile View: Accordion with Swipeable Horizontal Gallery */}
+      <div className="mt-10 space-y-3 lg:hidden">
+        {PLATFORM_MODULES.map((mod) => {
+          const Icon = mod.icon;
+          const isOpen = mod.id === activeModule.id;
+          return (
+            <div
+              key={mod.id}
+              className={`overflow-hidden rounded-2xl border bg-white transition-all ${
+                isOpen ? "border-brand-500 shadow-card" : "border-surface-line shadow-sm"
+              }`}
+            >
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => onSelectModule(mod.id)}
+                className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
+                      isOpen ? "bg-brand-500 text-white" : "bg-surface-mist text-brand-600"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span className="font-display text-sm font-bold text-ink">
+                    {mod.tabLabel}
+                  </span>
+                </div>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
+                    isOpen ? "rotate-180 text-brand-600" : ""
+                  }`}
+                  aria-hidden
+                />
+              </button>
+
+              {isOpen && (
+                <div className="border-t border-surface-line px-4 pb-5 pt-4">
+                  <h3 className="font-display text-lg font-extrabold text-ink">
+                    {mod.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                    {mod.description}
+                  </p>
+
+                  <ul className="mt-3 space-y-1.5">
+                    {mod.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-center gap-2 text-xs font-semibold text-ink-soft"
+                      >
+                        <Check className="h-3.5 w-3.5 shrink-0 text-teal-600" aria-hidden />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Swipeable gallery on mobile */}
+                  <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
+                    {mod.images.map((imgItem) => {
+                      const shot = PRODUCT_SCREENSHOTS[imgItem.key];
+                      return (
+                        <div
+                          key={imgItem.key}
+                          className="w-[92%] shrink-0 snap-center sm:w-[85%]"
+                        >
+                          <AppFrame
+                            url={shot.url}
+                            actions={
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setZoomedImage({
+                                    src: shot.src,
+                                    alt: shot.alt,
+                                    caption: imgItem.caption,
+                                  })
+                                }
+                                className="inline-flex items-center gap-1 rounded-lg border border-surface-line bg-surface-mist px-2 py-0.5 text-[10px] font-semibold text-brand-600"
+                              >
+                                <Expand className="h-2.5 w-2.5" aria-hidden />
+                                Ampliar vista
+                              </button>
+                            }
+                          >
+                            <div
+                              onClick={() =>
+                                setZoomedImage({
+                                  src: shot.src,
+                                  alt: shot.alt,
+                                  caption: imgItem.caption,
+                                })
+                              }
+                              className="bg-surface-mist p-2"
+                            >
+                              <img
+                                src={shot.src}
+                                alt={shot.alt}
+                                loading="lazy"
+                                className={
+                                  "portrait" in shot && shot.portrait
+                                    ? "mx-auto max-h-[340px] w-auto rounded-lg object-contain"
+                                    : "h-auto w-full rounded-lg object-contain"
+                                }
+                              />
+                              <p className="mt-2 text-center text-[11px] font-semibold text-ink-soft">
+                                {imgItem.caption}
+                              </p>
+                            </div>
+                          </AppFrame>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {mod.images.length > 1 && (
+                    <p className="mt-1 text-center text-[11px] text-ink-muted">
+                      Desliza lateralmente para ver {mod.images.length} pantallas
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom Explorer CTA */}
+      <div className="mt-12 text-center">
+        <a
+          href="#contacto"
+          className="group inline-flex h-12 items-center justify-center rounded-xl bg-brand-500 px-7 text-sm font-semibold text-white shadow-soft transition-all hover:bg-brand-600 hover:shadow-lift sm:text-base"
+        >
+          Quiero ver estos módulos con mis datos
+          <ArrowRight
+            className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
+            aria-hidden
+          />
+        </a>
       </div>
 
       {/* Lightbox Modal */}
       {zoomedImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm animate-fade-in"
           onClick={() => setZoomedImage(null)}
         >
           <div
@@ -541,20 +595,20 @@ export function PlatformExplorer({ onRequestDemo }: PlatformExplorerProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-surface-line bg-surface-mist px-4 py-3">
-              <p className="text-xs font-bold text-ink sm:text-sm">{zoomedImage.title}</p>
+              <p className="text-xs font-bold text-ink sm:text-sm">{zoomedImage.caption}</p>
               <button
                 type="button"
                 onClick={() => setZoomedImage(null)}
                 className="rounded-lg p-1 text-ink-muted hover:bg-white hover:text-ink"
                 aria-label="Cerrar vista ampliada"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
             <div className="max-h-[82vh] overflow-auto bg-surface-mist p-2 sm:p-4">
               <img
                 src={zoomedImage.src}
-                alt={zoomedImage.title}
+                alt={zoomedImage.alt}
                 className="mx-auto h-auto max-w-full rounded-lg shadow-sm"
               />
             </div>

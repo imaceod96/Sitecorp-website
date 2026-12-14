@@ -8,10 +8,12 @@ export function AppFrame({
   children,
   className,
   url = "app.sitecorp.cu",
+  actions,
 }: {
   children: ReactNode;
   className?: string;
   url?: string;
+  actions?: ReactNode;
 }) {
   return (
     <div
@@ -20,14 +22,17 @@ export function AppFrame({
         className,
       )}
     >
-      <div className="flex items-center gap-2 border-b border-surface-line bg-surface-mist px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-rose-300" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-300" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" aria-hidden />
+      <div className="flex items-center justify-between gap-2 border-b border-surface-line bg-surface-mist px-4 py-2.5">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-300" aria-hidden />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-300" aria-hidden />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" aria-hidden />
+        </div>
         <div className="mx-auto hidden max-w-[260px] flex-1 items-center justify-center gap-1.5 rounded-md bg-white px-3 py-1 font-mono text-[11px] font-medium text-ink-muted ring-1 ring-surface-line sm:flex">
           <Lock className="h-3 w-3 shrink-0" aria-hidden />
           <span className="truncate">{url}</span>
         </div>
+        {actions ? <div className="shrink-0">{actions}</div> : <div className="w-10 shrink-0" aria-hidden />}
       </div>
       {children}
     </div>

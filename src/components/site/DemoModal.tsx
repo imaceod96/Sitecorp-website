@@ -101,6 +101,7 @@ export function DemoModal({
       nombre: values.nombre,
       empresa: values.empresa,
       email: values.email,
+      telefono: "",
       empleados: values.empleados,
       mensaje: values.mensaje,
     });

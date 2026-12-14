@@ -10,7 +10,6 @@ import {
 import { Reveal } from "./Reveal";
 import { Section, SectionHeading } from "./Layout";
 import { InitialsAvatar } from "./mockups/AppFrame";
-import { useDemo } from "@/context/DemoContext";
 
 interface BenefitPillar {
   id: string;
@@ -75,8 +74,6 @@ const FIELDS = [
 ];
 
 export function Benefits() {
-  const { openDemo } = useDemo();
-
   return (
     <Section id="beneficios" tone="mist" className="relative">
       <SectionHeading
@@ -148,14 +145,13 @@ export function Benefits() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4">
-              <button
-                type="button"
-                onClick={openDemo}
+              <a
+                href="#contacto"
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-xs font-bold text-white shadow-soft transition-all hover:bg-brand-600"
               >
                 Solicitar demo de la plataforma
                 <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              </a>
             </div>
           </div>
 
