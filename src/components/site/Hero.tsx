@@ -88,7 +88,8 @@ export function Hero({ onSelectModule }: HeroProps) {
               style={{ animationDelay: "180ms" }}
             >
               Plantilla y Anexo 14B, trabajadores, contratos, prenómina, vacaciones, capacitación y
-              SST de tu grupo, tus empresas y tus UEBs en un mismo sistema, siempre al día.
+              SST para el sector estatal (Grupos empresariales, Empresas y UEBs) y privado (TCP,
+              MIPYME y PYME) en un mismo sistema, siempre al día.
             </p>
 
             {/* Action Buttons */}
