@@ -39,7 +39,7 @@ export function Logo({ className, tone = "dark" }: LogoProps) {
     );
   }
 
-  return (
+  const image = (
     <img
       src={LOGO_SRC[tone]}
       alt="Sitecorp"
@@ -47,9 +47,24 @@ export function Logo({ className, tone = "dark" }: LogoProps) {
       draggable={false}
       className={cn(
         "w-auto select-none",
-        tone === "light" ? "h-9" : "h-7 sm:h-8",
-        className,
+        tone === "light" ? "h-10" : "h-9 sm:h-10",
+        tone === "dark" && className,
       )}
     />
   );
+
+  if (tone === "light") {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm",
+          className,
+        )}
+      >
+        {image}
+      </span>
+    );
+  }
+
+  return image;
 }
